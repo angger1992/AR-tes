@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>QR Hologram AR</title>
+
+<!-- A-FRAME & AR.JS -->
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+
+<style>
+  body { margin:0; overflow:hidden; }
+  .hint{
+    position:fixed;
+    bottom:10px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-family:Arial;
+    background:rgba(0,0,0,.4);
+    padding:8px;
+    z-index:9;
+  }
+</style>
+</head>
+
+<body>
+
+<a-scene
+  embedded
+  vr-mode-ui="enabled: false"
+  arjs="sourceType: webcam; debugUIEnabled: false;"
+>
+
+  <!-- MARKER QR -->
+  <a-marker type="barcode" value="5">
+
+    <!-- HOLOGRAM -->
+    <a-plane
+      position="0 0.5 0"
+      rotation="-90 0 0"
+      width="1"
+      height="0.6"
+      material="shader: flat; src: https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Placeholder_view_vector.svg/512px-Placeholder_view_vector.svg.png"
+      animation="property: position; dir: alternate; dur: 1500; easing: easeInOutSine; loop: true; to: 0 0.6 0"
+    ></a-plane>
+
+    <!-- TOMBOL LINK -->
+    <a-text
+      value="BUKA MONITORING"
+      position="0 0.05 0"
+      rotation="-90 0 0"
+      align="center"
+      color="#00ffff"
+      scale="0.8 0.8 0.8"
+    ></a-text>
+
+  </a-marker>
+
+  <a-entity camera></a-entity>
+</a-scene>
+
+<div class="hint">
+  Arahkan kamera ke QR Hologram
+</div>
+
+<script>
+document.querySelector("a-marker").addEventListener("markerFound",()=>{
+  window.open("https://angger1992.github.io/monitoring_vital_sign_tele/","_blank");
+});
+</script>
+
+</body>
+</html>
